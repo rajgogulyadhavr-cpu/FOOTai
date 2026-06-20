@@ -5,7 +5,7 @@
  */
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Mic, MicOff, Volume2, Sparkles, AlertCircle, HelpCircle } from 'lucide-react';
+import * as Lucide from 'lucide-react';
 import { Language } from '../types';
 import { DICTIONARY } from '../data';
 

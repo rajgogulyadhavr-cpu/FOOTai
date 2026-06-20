@@ -4,7 +4,7 @@
  */
 
 import React, { useState } from 'react';
-import { MapPin, Phone, Hospital as HospIcon, Award, Map as MapIcon, Shield, Sparkles } from 'lucide-react';
+import * as Lucide from 'lucide-react';
 import { Language, Hospital } from '../types';
 import { HOSPITALS } from '../data';
 
@@ -34,7 +34,7 @@ export function HospitalsTab({ language }: HospitalsTabProps) {
       {/* Page Header */}
       <div className="text-center mb-4" id="hosp-header">
         <h2 className="text-xl font-display font-bold text-slate-800 tracking-tight flex items-center justify-center gap-1.5 leading-none">
-          <MapIcon className="w-5 h-5 text-emerald-500 animate-pulse" />
+          <Lucide.Map className="w-5 h-5 text-emerald-500 animate-pulse" />
           {language === 'ta' ? 'தமிழ்நாடு சிறப்பு வார்டுகள்' : 'Tamil Nadu Specialists'}
         </h2>
         <p className="text-[11px] text-slate-500 mt-1 max-w-[320px]">
@@ -160,7 +160,7 @@ export function HospitalsTab({ language }: HospitalsTabProps) {
                     ? `${isGovt ? 'bg-emerald-400' : 'bg-cyan-400'} text-slate-900 scale-125 ring-4 ${isGovt ? 'ring-emerald-400/20' : 'ring-cyan-400/20'}` 
                     : `${isGovt ? 'bg-emerald-800 text-emerald-200' : 'bg-cyan-900 text-cyan-200'} hover:scale-110`
                 }`}>
-                  <MapPin className="w-3 h-3 stroke-[2.5]" />
+                  <Lucide.MapPin className="w-3 h-3 stroke-[2.5]" />
                 </div>
 
                 {/* Micro tooltip */}
@@ -194,7 +194,7 @@ export function HospitalsTab({ language }: HospitalsTabProps) {
                   : 'bg-slate-100 border border-slate-200/60 text-slate-500 hover:bg-slate-200'
               }`}
             >
-              <MapPin className={`w-3 h-3 ${isPrivate ? 'text-teal-500' : 'text-emerald-500'}`} />
+                  <Lucide.MapPin className={`w-3 h-3 ${isPrivate ? 'text-teal-500' : 'text-emerald-500'}`} />
               <span>{hp.locationName}</span>
               <span className={`text-[8px] px-1 rounded font-mono ${
                 isPrivate ? 'bg-teal-100 text-teal-800' : 'bg-emerald-100 text-emerald-850'
@@ -220,7 +220,7 @@ export function HospitalsTab({ language }: HospitalsTabProps) {
                 ? 'bg-teal-50 text-teal-700' 
                 : 'bg-emerald-50 text-emerald-600'
             }`}>
-              <HospIcon className="w-5 h-5" />
+              <Lucide.Hospital className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-1.5 mb-1 leading-none">
@@ -245,7 +245,7 @@ export function HospitalsTab({ language }: HospitalsTabProps) {
 
           {/* Specialist doctor details */}
           <div className="flex items-center gap-2.5 mb-2.5" id="spec-row">
-            <Award className="w-4 h-4 text-emerald-500 shrink-0" />
+            <Lucide.Award className="w-4 h-4 text-emerald-500 shrink-0" />
             <span className="text-[10px] text-slate-600 font-medium font-sans">
               <strong>{language === 'ta' ? 'முதன்மை மருத்துவர்:' : 'Specialist Consultant: '} </strong>
               {language === 'ta' ? selectedHospital.specialist.ta : selectedHospital.specialist.en}
@@ -254,7 +254,7 @@ export function HospitalsTab({ language }: HospitalsTabProps) {
 
           {/* Postal Address */}
           <div className="flex items-start gap-2.5 mb-4.5" id="address-row">
-            <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+            <Lucide.MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
             <span className="text-[10px] text-slate-500 font-sans leading-relaxed">
               {language === 'ta' ? selectedHospital.address.ta : selectedHospital.address.en}
             </span>
@@ -278,7 +278,7 @@ export function HospitalsTab({ language }: HospitalsTabProps) {
 
       {/* Small medical warning footer for HospitalsTab */}
       <div className="w-full mt-4 p-3 rounded-2xl bg-neutral-900 border border-neutral-800 flex items-start gap-2" id="hosp-caution-footer">
-        <HospIcon className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+          <Lucide.Hospital className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
         <p className="text-[9px] text-zinc-400 font-sans leading-tight">
           {language === 'ta'
             ? 'அறிவிப்பு: இந்த மருத்துவ பட்டியல் ஒரு தற்காலிக வழிகாட்டி மட்டுமே. மருத்துவ அவசர நிலைகளுக்கு உடனடியாக உள்ளூர் அரசு அல்லது தனியார் அவசர பிரிவை தொடர்பு கொள்ளவும்.'

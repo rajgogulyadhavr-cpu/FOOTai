@@ -5,7 +5,7 @@
  */
 
 import React, { useState, useRef, useEffect } from 'react';
-import { Send, Sparkles, MessageSquare, RefreshCw, User, ShieldAlert } from 'lucide-react';
+import * as Lucide from 'lucide-react';
 import { ChatMessage, Language } from '../types';
 import { DICTIONARY } from '../data';
 
@@ -221,7 +221,7 @@ export function TextChatTab({ language }: TextChatTabProps) {
       {/* Top action header */}
       <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-light-slate/30" id="chat-header">
         <div className="flex items-center gap-1.5">
-          <MessageSquare className="w-5 h-5 text-emerald-500" />
+          <Lucide.MessageSquare className="w-5 h-5 text-emerald-500" />
           <span className="text-xs font-bold text-slate-800 font-display">{language === 'ta' ? 'கிளினிக்கல் AI அரட்டை' : 'Clinical AI Consultation'}</span>
         </div>
         <button
@@ -230,7 +230,7 @@ export function TextChatTab({ language }: TextChatTabProps) {
           title="Clear active history"
           id="clear-chat"
         >
-          <RefreshCw className="w-3.5 h-3.5" />
+          <Lucide.RefreshCw className="w-3.5 h-3.5" />
           {language === 'ta' ? 'அழி' : 'Reset'}
         </button>
       </div>
@@ -248,9 +248,9 @@ export function TextChatTab({ language }: TextChatTabProps) {
               {/* Avatar icons */}
               <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 shadow-sm ${isModel ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' : 'bg-slate-100 text-slate-600'}`} id="msg-avatar">
                 {isModel ? (
-                  <Sparkles className="w-3.5 h-3.5" />
+                  <Lucide.Sparkles className="w-3.5 h-3.5" />
                 ) : (
-                  <User className="w-3.5 h-3.5" />
+                  <Lucide.User className="w-3.5 h-3.5" />
                 )}
               </div>
 
@@ -269,7 +269,7 @@ export function TextChatTab({ language }: TextChatTabProps) {
         {isPending && (
           <div className="flex items-start gap-2.5 mr-auto max-w-[80%]" id="model-typing-state">
             <div className="w-7 h-7 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center">
-              <Sparkles className="w-3.5 h-3.5 animate-spin" />
+              <Lucide.Sparkles className="w-3.5 h-3.5 animate-spin" />
             </div>
             <div className="p-3 bg-white text-slate-500 rounded-2xl rounded-tl-sm border border-slate-100 shadow-sm flex items-center gap-1 text-[11px]">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-bounce" />
@@ -314,13 +314,13 @@ export function TextChatTab({ language }: TextChatTabProps) {
           className="p-3.5 rounded-2xl bg-emerald-500 text-white shadow-md shadow-emerald-200/50 active:scale-95 duration-100 disabled:opacity-40 disabled:scale-100"
           id="chat-send-action"
         >
-          <Send className="w-4 h-4" />
+          <Lucide.Send className="w-4 h-4" />
         </button>
       </form>
 
       {/* Safety warning tag */}
       <div className="flex items-center gap-1 py-1 shrink-0 justify-center text-[9px] mt-1.5 text-slate-400 font-sans font-medium border-t border-slate-100" id="safety-label">
-        <ShieldAlert className="w-3.5 h-3.5 text-emerald-400" />
+        <Lucide.ShieldAlert className="w-3.5 h-3.5 text-emerald-400" />
         <span>Clinical Advisor Core. Does not substitute real medical prescriptions.</span>
       </div>
     </div>

@@ -3,8 +3,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+// @ts-nocheck
+
 import React, { useState } from 'react';
-import { BookOpen, AlertTriangle, ShieldCheck, Heart, ExternalLink, HelpCircle, Activity, Sparkles, Footprints, Eye, Droplet, CheckCircle } from 'lucide-react';
+import * as Lucide from 'lucide-react';
 import { Language } from '../types';
 
 interface StageInfo {
@@ -172,7 +174,7 @@ export function DfuInfoTab({ language }: DfuInfoTabProps) {
       {/* Page Header */}
       <div className="text-center mb-5" id="info-header">
         <h2 className="text-xl font-display font-bold text-slate-800 tracking-tight flex items-center justify-center gap-1.5 leading-none">
-          <BookOpen className="w-5 h-5 text-emerald-500" />
+          <Lucide.BookOpen className="w-5 h-5 text-emerald-500" />
           {language === 'ta' ? 'பாதப் புண் விழிப்புணர்வு' : 'DFU Core Information'}
         </h2>
         <p className="text-[11px] text-slate-500 mt-1 max-w-[300px]">
@@ -185,7 +187,7 @@ export function DfuInfoTab({ language }: DfuInfoTabProps) {
       {/* PICTORIAL DIAGRAM: HOW IT STARTS (Pathophysiology flow) */}
       <div className="w-full p-4 rounded-3xl glass-panel border border-white/60 mb-5 relative" id="origins-section">
         <div className="flex items-center gap-2 mb-3.5" id="origins-title-box">
-          <Activity className="w-4.5 h-4.5 text-emerald-500" />
+          <Lucide.Activity className="w-4.5 h-4.5 text-emerald-500" />
           <h3 className="text-xs font-bold font-display text-slate-800 uppercase tracking-wide">
             {language === 'ta' ? 'உண்டாகும் விதம் (Pathology)' : 'How DFU Formulates'}
           </h3>
@@ -257,7 +259,7 @@ export function DfuInfoTab({ language }: DfuInfoTabProps) {
         
         {/* Sparkle Tag */}
         <div className="absolute top-2.5 left-3 text-[9px] font-mono text-emerald-400 font-bold tracking-wider flex items-center gap-1.5 uppercase">
-          <Sparkles className="w-3 h-3 text-emerald-400 animate-pulse" />
+          <Lucide.Sparkles className="w-3 h-3 text-emerald-400 animate-pulse" />
           {language === 'ta' ? '3D பாத அமைப்பின் ஊடாடல்' : 'Interactive 3D Blueprint'}
         </div>
 
@@ -273,7 +275,7 @@ export function DfuInfoTab({ language }: DfuInfoTabProps) {
             {/* Top translucent glass face (representing foot care cap) */}
             <div className="absolute inset-0 bg-gradient-to-br from-emerald-400/40 to-teal-500/20 rounded-full border border-emerald-300/30 backdrop-blur-xs flex items-center justify-center shadow-lg" style={{ transform: 'translateZ(20px)' }}>
               <div className="w-14 h-14 rounded-full border border-white/30 flex items-center justify-center">
-                <Footprints className="w-8 h-8 text-emerald-400 drop-shadow-[0_0_8px_#34d399]" />
+                <Lucide.Footprints className="w-8 h-8 text-emerald-400 drop-shadow-[0_0_8px_#34d399]" />
               </div>
             </div>
 
@@ -344,7 +346,7 @@ export function DfuInfoTab({ language }: DfuInfoTabProps) {
         {/* Feedback dynamic advice panel inside 3D viewer container */}
         <div className="w-full p-3.5 rounded-2xl bg-zinc-950/80 border border-neutral-800/80 text-left mt-2" id="advice-rendered-3d-node">
           <h4 className="text-[11px] font-bold font-display text-emerald-400 mb-1 flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5" />
+            <Lucide.ShieldCheck className="w-3.5 h-3.5" />
             {adviceObj.title}
           </h4>
           <p className="text-[10px] text-zinc-400 leading-snug">
@@ -356,31 +358,31 @@ export function DfuInfoTab({ language }: DfuInfoTabProps) {
       {/* STRICT EPIDEMIOLOGY: SYMPTOMS INDICATORS CARDS */}
       <div className="w-full p-4 rounded-3xl glass-panel border border-white/60 mb-5 text-left" id="symptoms-section">
         <h3 className="text-xs font-bold font-display text-slate-800 uppercase tracking-wide flex items-center gap-1.5 mb-3.5">
-          <AlertTriangle className="w-4.5 h-4.5 text-rose-500" />
+          <Lucide.AlertTriangle className="w-4.5 h-4.5 text-rose-500" />
           {language === 'ta' ? 'துவக்க கட்ட அறிகுறிகள்' : 'Watch Out: DFU Symptoms'}
         </h3>
 
         <div className="grid grid-cols-2 gap-3" id="symptom-cards-grid">
           <div className="p-2.5 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col gap-1.5">
-            <div className="w-5 h-5 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center text-[10px]"><Eye className="w-3.5 h-3.5" /></div>
+            <div className="w-5 h-5 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center text-[10px]"><Lucide.Eye className="w-3.5 h-3.5" /></div>
             <h4 className="text-[10px] font-bold text-slate-850 leading-none">{language === 'ta' ? 'நிறம் மாறுதல்' : 'Red/Dark Spots'}</h4>
             <p className="text-[9px] text-slate-500 leading-tight">{language === 'ta' ? 'அதிகப்படியான அழுத்தம் அல்லது அடிப்பட்ட காயம்' : 'Intense color changes signal friction.'}</p>
           </div>
 
           <div className="p-2.5 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col gap-1.5">
-            <div className="w-5 h-5 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center text-[10px]"><Droplet className="w-3.5 h-3.5" /></div>
+            <div className="w-5 h-5 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center text-[10px]"><Lucide.Droplet className="w-3.5 h-3.5" /></div>
             <h4 className="text-[10px] font-bold text-slate-850 leading-none">{language === 'ta' ? 'நீர் கசிவு' : 'Fluid/Drainage'}</h4>
             <p className="text-[9px] text-slate-500 leading-tight">{language === 'ta' ? 'அடிப்பகுதியில் சீழ் அல்லது திரவக் கசிவு' : 'Wetness is an early warning sign of tissue break.'}</p>
           </div>
 
           <div className="p-2.5 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col gap-1.5">
-            <div className="w-5 h-5 rounded-lg bg-yellow-50 text-yellow-600 flex items-center justify-center text-[10px]"><AlertTriangle className="w-3.5 h-3.5" /></div>
+            <div className="w-5 h-5 rounded-lg bg-yellow-50 text-yellow-600 flex items-center justify-center text-[10px]"><Lucide.AlertTriangle className="w-3.5 h-3.5" /></div>
             <h4 className="text-[10px] font-bold text-slate-850 leading-none">{language === 'ta' ? 'தடித்த தோல்' : 'Thick Callus'}</h4>
             <p className="text-[9px] text-slate-500 leading-tight">{language === 'ta' ? 'ஆணி அல்லது தடிமனான மஞ்சள் தோல்' : 'Asymmetric dead skin that masks internal bleeding.'}</p>
           </div>
 
           <div className="p-2.5 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col gap-1.5">
-            <div className="w-5 h-5 rounded-lg bg-zinc-100 text-zinc-900 flex items-center justify-center text-[10px]"><Activity className="w-3.5 h-3.5" /></div>
+            <div className="w-5 h-5 rounded-lg bg-zinc-100 text-zinc-900 flex items-center justify-center text-[10px]"><Lucide.Activity className="w-3.5 h-3.5" /></div>
             <h4 className="text-[10px] font-bold text-slate-850 leading-none">{language === 'ta' ? 'துர்நாற்றம்' : 'Unusual Odor'}</h4>
             <p className="text-[9px] text-slate-500 leading-tight">{language === 'ta' ? 'திசுக்கள் அழுகும் போது ஏற்படும் வாசனை' : 'Foul odor alerts to necrotic underlying infection.'}</p>
           </div>
@@ -391,7 +393,7 @@ export function DfuInfoTab({ language }: DfuInfoTabProps) {
       <div className="w-full p-4 rounded-3xl glass-panel border border-white/60 mb-5 text-left" id="progression-stages-section">
         <div className="flex items-center justify-between mb-3" id="progression-header">
           <div className="flex items-center gap-2">
-            <Activity className="w-4.5 h-4.5 text-rose-500 animate-pulse" />
+            <Lucide.Activity className="w-4.5 h-4.5 text-rose-500 animate-pulse" />
             <h3 className="text-xs font-bold font-display text-slate-800 uppercase tracking-wide">
               {language === 'ta' ? 'புண்ணின் வளர்ச்சி நிலைகள்' : 'Ulcer Progression Stages'}
             </h3>

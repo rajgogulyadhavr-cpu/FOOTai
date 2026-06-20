@@ -35,8 +35,39 @@ declare module 'lucide-react' {
 	export const Ban: any;
 	export const Check: any;
 	export const Info: any;
-	const _default: any;
-	export default _default;
+
+	// Additional icons used across components
+	export const BookOpen: any;
+	export const ShieldCheck: any;
+	export const Heart: any;
+	export const ExternalLink: any;
+	export const HelpCircle: any;
+	export const Activity: any;
+	export const Sparkles: any;
+	export const Eye: any;
+	export const Droplet: any;
+	export const Footprints: any;
+	export const CheckCircle2: any;
+	export const ChefHat: any;
+	export const Mic: any;
+	export const MicOff: any;
+	export const Volume2: any;
+	export const AlertCircle: any;
+	export const Send: any;
+	export const MessageSquare: any;
+	export const User: any;
+	export const ShieldAlert: any;
+	export const Scissors: any;
+	export const MapPin: any;
+	export const Phone: any;
+	export const Hospital: any;
+	export const Award: any;
+	export const Map: any;
+	export const Shield: any;
+	export const ExternalLinkIcon: any;
+
+const _default: any;
+export default _default;
 }
 
 // Provide a minimal JSX namespace so TSX files compile.

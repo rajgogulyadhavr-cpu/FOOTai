@@ -1,6 +1,6 @@
 // @ts-nocheck
 import React, { useState, useRef, useEffect } from 'react';
-import { Camera, Upload, AlertTriangle, CheckCircle, RefreshCw, Footprints, Ban, Check, Info } from 'lucide-react';
+import * as Lucide from 'lucide-react';
 import { Language, RiskAnalysis } from '../types';
 import { DICTIONARY } from '../data';
 

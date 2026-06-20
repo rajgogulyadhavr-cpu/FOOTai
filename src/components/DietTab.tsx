@@ -4,7 +4,7 @@
  */
 
 import React, { useState } from 'react';
-import { ChefHat, CheckCircle2, AlertTriangle, Sparkles } from 'lucide-react';
+import * as Lucide from 'lucide-react';
 import { Language } from '../types';
 import { FOOD_CARDS } from '../data';
 
@@ -24,7 +24,7 @@ export function DietTab({ language }: DietTabProps) {
       {/* Page Header */}
       <div className="text-center mb-5" id="diet-header-block">
         <h2 className="text-xl font-display font-bold text-slate-800 tracking-tight flex items-center justify-center gap-1.5 leading-none">
-          <ChefHat className="w-5 h-5 text-emerald-500" />
+          <Lucide.ChefHat className="w-5 h-5 text-emerald-500" />
           {language === 'ta' ? 'உணவு வழிகாட்டி' : 'Diet Guide'}
         </h2>
         <p className="text-[11px] text-slate-500 mt-1 max-w-[300px]">
@@ -98,12 +98,12 @@ export function DietTab({ language }: DietTabProps) {
                   }`}>
                     {isEat ? (
                       <>
-                        <CheckCircle2 className="w-3 h-3 stroke-[2.5]" />
+                        <Lucide.CheckCircle2 className="w-3 h-3 stroke-[2.5]" />
                         {language === 'ta' ? 'நல்லது' : 'EAT'}
                       </>
                     ) : (
                       <>
-                        <AlertTriangle className="w-3 h-3" />
+                        <Lucide.AlertTriangle className="w-3 h-3" />
                         {language === 'ta' ? 'தவிர்க்கவும்' : 'AVOID'}
                       </>
                     )}
@@ -128,7 +128,7 @@ export function DietTab({ language }: DietTabProps) {
       {/* Small medical warning footer for DietTab */}
       <div className="w-full mt-4 p-3 rounded-2xl bg-neutral-900 border border-neutral-800 flex flex-col gap-1.5" id="diet-caution-footer">
         <div className="flex items-start gap-2">
-          <ChefHat className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5 animate-pulse" />
+          <Lucide.ChefHat className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5 animate-pulse" />
           <div className="flex flex-col gap-1">
             <span className="text-[10px] font-bold text-amber-400 font-display uppercase tracking-wider">
               {language === 'ta' ? 'அதிகாரப்பூர்வ மருத்துவ வழிகாட்டுதல்' : 'Clinical Protocol Notice'}
