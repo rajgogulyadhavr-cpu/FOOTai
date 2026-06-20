@@ -13,20 +13,22 @@ interface VoiceChatTabProps {
   language: Language;
 }
 
-async function fetchWithRetry(url: string, options: RequestInit, retries = 2, delay = 600): Promise<Response> {
+async function fetchWithRetry(url: string, options: RequestInit, retries = 3, delay = 500): Promise<Response> {
+  // Exponential backoff with small jitter
+  const jitter = () => Math.floor(Math.random() * 200);
   try {
-    const response = await fetch(url, options);
-    if (!response.ok && response.status >= 500 && retries > 0) {
-      await new Promise(resolve => setTimeout(resolve, delay));
-      return fetchWithRetry(url, options, retries - 1, delay * 2);
+    const res = await fetch(url, options);
+    if (!res.ok && res.status >= 500 && retries > 0) {
+      await new Promise(r => setTimeout(r, delay + jitter()));
+      return fetchWithRetry(url, options, retries - 1, Math.min(delay * 2, 5000));
     }
-    return response;
-  } catch (error) {
+    return res;
+  } catch (err) {
     if (retries > 0) {
-      await new Promise(resolve => setTimeout(resolve, delay));
-      return fetchWithRetry(url, options, retries - 1, delay * 2);
+      await new Promise(r => setTimeout(r, delay + jitter()));
+      return fetchWithRetry(url, options, retries - 1, Math.min(delay * 2, 5000));
     }
-    throw error;
+    throw err;
   }
 }
 

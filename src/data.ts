@@ -165,7 +165,7 @@ export const FOOD_CARDS: FoodCard[] = [
       en: "Sundaikkai Kuzhambu (Turkey Berry Stew)",
       ta: "சுண்டைக்காய் காரக்குழம்பு (நோய் எதிர்ப்புச் சக்தி)"
     },
-    image: "/src/assets/images/turkey_berry_stew_1781938903038.jpg",
+    image: turkeyBerryStewImg,
     type: "eat",
     benefit: {
       en: "Traditional bitter turkey berry packed with antimicrobial agents. Curbs internal skin infections and purges blood toxins.",
@@ -179,7 +179,7 @@ export const FOOD_CARDS: FoodCard[] = [
       en: "Polished White Ponni Rice (Refined Starch)",
       ta: "தீட்டப்பட்ட வெள்ளை பொன்னி அரிசி சாதம்"
     },
-    image: "/src/assets/images/refined_starch_1781938918491.jpg",
+    image: refinedStarchImg,
     type: "avoid",
     benefit: {
       en: "Refined polished rice strips fiber completely, releasing instant glucose into the bloodstream. Spikes vascular pressure.",

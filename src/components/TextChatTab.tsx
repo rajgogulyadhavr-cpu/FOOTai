@@ -10,19 +10,21 @@ import { ChatMessage, Language } from '../types';
 import { DICTIONARY } from '../data';
 
 async function fetchWithRetry(url: string, options: RequestInit, retries = 2, delay = 600): Promise<Response> {
+  // Exponential backoff with jitter and capped delay
+  const jitter = () => Math.floor(Math.random() * 150);
   try {
-    const response = await fetch(url, options);
-    if (!response.ok && response.status >= 500 && retries > 0) {
-      await new Promise(resolve => setTimeout(resolve, delay));
-      return fetchWithRetry(url, options, retries - 1, delay * 2);
+    const res = await fetch(url, options);
+    if (!res.ok && res.status >= 500 && retries > 0) {
+      await new Promise(r => setTimeout(r, delay + jitter()));
+      return fetchWithRetry(url, options, retries - 1, Math.min(delay * 2, 5000));
     }
-    return response;
-  } catch (error) {
+    return res;
+  } catch (err) {
     if (retries > 0) {
-      await new Promise(resolve => setTimeout(resolve, delay));
-      return fetchWithRetry(url, options, retries - 1, delay * 2);
+      await new Promise(r => setTimeout(r, delay + jitter()));
+      return fetchWithRetry(url, options, retries - 1, Math.min(delay * 2, 5000));
     }
-    throw error;
+    throw err;
   }
 }
 
