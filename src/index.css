@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+}
+
+/* Custom scrollbar hiding */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Dark Green and White Theme Backdrop base */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #041411; /* Deepest Forest/Pine Black */
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  color: #334155;
+}
+
+/* Semi-transparent crystal white panel contrasted with Dark Forest Green */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 
+    0 20px 40px -15px rgba(2, 28, 23, 0.25),
+    0 1px 1px 0 rgba(255, 255, 255, 1) inset;
+}
+
+/* Light Liquid Panels (pure, highly attractive) */
+.light-glass-bg {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+}
+
+/* Green Glow Accent buttons */
+.glass-button {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 12px -2px rgba(10, 45, 38, 0.08);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-button:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -2px rgba(16, 185, 129, 0.2);
+}
+
+/* Glowing Liquid Blobs with Deep Green & Emerald values */
+@keyframes fluid-blob-1 {
+  0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  33% { transform: translate(40px, -60px) scale(1.2) rotate(120deg); }
+  66% { transform: translate(-30px, 30px) scale(0.8) rotate(240deg); }
+}
+
+@keyframes fluid-blob-2 {
+  0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  33% { transform: translate(-50px, 50px) scale(0.85) rotate(-120deg); }
+  66% { transform: translate(40px, -30px) scale(1.15) rotate(-240deg); }
+}
+
+.blob-glow-1 {
+  animation: fluid-blob-1 20s infinite alternate ease-in-out;
+}
+
+.blob-glow-2 {
+  animation: fluid-blob-2 18s infinite alternate ease-in-out;
+}
+
+/* 3D Model interactive animation keyframe styles */
+@keyframes spin-float {
+  0% { transform: translateY(0px) rotateY(0deg) rotateX(12deg); }
+  50% { transform: translateY(-12px) rotateY(180deg) rotateX(18deg); }
+  100% { transform: translateY(0px) rotateY(360deg) rotateX(12deg); }
+}
+
+.model-3d-rotating {
+  transform-style: preserve-3d;
+  animation: spin-float 9s infinite linear;
+}

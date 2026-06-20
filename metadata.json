@@ -1,0 +1,6 @@
+{
+  "name": "FootGuard AI",
+  "description": "An attractive, liquid-glassmorphic foot health platform featuring AI foot diagnosis, a dedicated voice and text companion, diet cards, and prevention strategies.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
