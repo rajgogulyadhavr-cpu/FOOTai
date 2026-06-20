@@ -12,6 +12,7 @@ interface DiagnosisTabProps {
   language: Language;
 }
 
+<<<<<<< HEAD
 async function fetchWithRetry(url: string, options: RequestInit, retries = 2, delay = 600): Promise<Response> {
   try {
     const response = await fetch(url, options);
@@ -29,6 +30,8 @@ async function fetchWithRetry(url: string, options: RequestInit, retries = 2, de
   }
 }
 
+=======
+>>>>>>> b3c91d6ab700af372e537373f3cea75d3a50bd5f
 export function DiagnosisTab({ language }: DiagnosisTabProps) {
   const d = DICTIONARY[language];
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
@@ -38,7 +41,10 @@ export function DiagnosisTab({ language }: DiagnosisTabProps) {
 
   // Live webcam state
   const [showLiveCam, setShowLiveCam] = useState<boolean>(false);
+<<<<<<< HEAD
   const [cameraState, setCameraState] = useState<'prompt' | 'granted' | 'denied' | 'unsupported'>('prompt');
+=======
+>>>>>>> b3c91d6ab700af372e537373f3cea75d3a50bd5f
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
 
@@ -54,6 +60,7 @@ export function DiagnosisTab({ language }: DiagnosisTabProps) {
 
   const startWebcam = async () => {
     setErr(null);
+<<<<<<< HEAD
     
     // 1. Explicitly check for navigator.mediaDevices and getUserMedia support
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -101,11 +108,19 @@ export function DiagnosisTab({ language }: DiagnosisTabProps) {
         });
       }
 
+=======
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'environment' },
+        audio: false
+      });
+>>>>>>> b3c91d6ab700af372e537373f3cea75d3a50bd5f
       streamRef.current = stream;
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
         videoRef.current.play();
       }
+<<<<<<< HEAD
       setCameraState('granted');
       setShowLiveCam(true);
     } catch (error: any) {
@@ -127,6 +142,12 @@ export function DiagnosisTab({ language }: DiagnosisTabProps) {
           : 'Could not activate camera device. Please use "Upload File" directly to capture or select a photo of your foot.';
       }
       setErr(specificErrorMsg);
+=======
+      setShowLiveCam(true);
+    } catch (error: any) {
+      console.error('Camera capture error:', error);
+      setErr(language === 'ta' ? 'கேமரா அணுகல் அனுமதி மறுக்கப்பட்டுள்ளது.' : 'Camera access permission denied or unavailable.');
+>>>>>>> b3c91d6ab700af372e537373f3cea75d3a50bd5f
     }
   };
 
@@ -174,10 +195,15 @@ export function DiagnosisTab({ language }: DiagnosisTabProps) {
     setResult(null);
 
     try {
+<<<<<<< HEAD
+=======
+      // Extract clean raw base64 string
+>>>>>>> b3c91d6ab700af372e537373f3cea75d3a50bd5f
       const commaIndex = base64DataUrl.indexOf(',');
       const rawBase64 = commaIndex !== -1 ? base64DataUrl.substring(commaIndex + 1) : base64DataUrl;
       const mimeType = base64DataUrl.substring(5, base64DataUrl.indexOf(';')) || 'image/jpeg';
 
+<<<<<<< HEAD
       let reportData: RiskAnalysis;
 
       try {
@@ -302,6 +328,19 @@ export function DiagnosisTab({ language }: DiagnosisTabProps) {
         }
       }
 
+=======
+      const response = await fetch('/api/predict', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ image: rawBase64, mimeType })
+      });
+
+      if (!response.ok) {
+        throw new Error(language === 'ta' ? 'பரிசோதனை செய்வதில் பிழை ஏற்பட்டது.' : 'Server side analysis returned an error status.');
+      }
+
+      const reportData: RiskAnalysis = await response.json();
+>>>>>>> b3c91d6ab700af372e537373f3cea75d3a50bd5f
       setResult(reportData);
     } catch (e: any) {
       console.error(e);
@@ -387,6 +426,7 @@ export function DiagnosisTab({ language }: DiagnosisTabProps) {
               {d.uploadBtn}
             </button>
           </div>
+<<<<<<< HEAD
 
           {/* CAMERA ACCESS TROUBLESHOOTING INSTRUCTION BOX (ONLY SHOWN IF AN ERROR OCCURRED OR CAMERA NOT YET GRANTED) */}
           {(cameraState === 'denied' || cameraState === 'unsupported' || err) && (
@@ -428,6 +468,8 @@ export function DiagnosisTab({ language }: DiagnosisTabProps) {
               </div>
             </div>
           )}
+=======
+>>>>>>> b3c91d6ab700af372e537373f3cea75d3a50bd5f
         </div>
       )}
 
@@ -654,4 +696,8 @@ export function DiagnosisTab({ language }: DiagnosisTabProps) {
       )}
     </div>
   );
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> b3c91d6ab700af372e537373f3cea75d3a50bd5f

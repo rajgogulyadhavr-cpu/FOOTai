@@ -8,6 +8,7 @@ import { Send, Sparkles, MessageSquare, RefreshCw, User, ShieldAlert } from 'luc
 import { ChatMessage, Language } from '../types';
 import { DICTIONARY } from '../data';
 
+<<<<<<< HEAD
 async function fetchWithRetry(url: string, options: RequestInit, retries = 2, delay = 600): Promise<Response> {
   try {
     const response = await fetch(url, options);
@@ -25,6 +26,8 @@ async function fetchWithRetry(url: string, options: RequestInit, retries = 2, de
   }
 }
 
+=======
+>>>>>>> b3c91d6ab700af372e537373f3cea75d3a50bd5f
 interface TextChatTabProps {
   language: Language;
 }
@@ -44,6 +47,7 @@ const CHIPS_SUGGESTIONS = {
   ]
 };
 
+<<<<<<< HEAD
 function getLocalChatResponse(message: string, language: Language): string {
   const msg = message.toLowerCase();
   const isTa = language === 'ta';
@@ -95,6 +99,8 @@ function getLocalChatResponse(message: string, language: Language): string {
     : 'Maintain stable blood sugars and do a daily visual inspection of your toes. Keep your skin hydrated and always wear comfortable cushioned shoes to keep your feet fully guarded.';
 }
 
+=======
+>>>>>>> b3c91d6ab700af372e537373f3cea75d3a50bd5f
 export function TextChatTab({ language }: TextChatTabProps) {
   const d = DICTIONARY[language];
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -148,11 +154,16 @@ export function TextChatTab({ language }: TextChatTabProps) {
     setIsPending(true);
 
     try {
+<<<<<<< HEAD
+=======
+      // Gather chat history for conversational awareness on the server
+>>>>>>> b3c91d6ab700af372e537373f3cea75d3a50bd5f
       const chatHistory = messages.map(m => ({
         role: m.role,
         text: m.text
       }));
 
+<<<<<<< HEAD
       let aiResponseText = '';
       try {
         const response = await fetchWithRetry('/api/chat', {
@@ -180,6 +191,27 @@ export function TextChatTab({ language }: TextChatTabProps) {
         id: Math.random().toString(),
         role: 'model',
         text: aiResponseText || (language === 'ta' ? 'தயவுசெய்து உங்கள் கேள்வியை வேறு சொற்களில் கேட்கலாமா?' : 'Could you please rephrase? I could not analyze that.'),
+=======
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: textToSend,
+          history: chatHistory,
+          language
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error('Chat API returned an error.');
+      }
+
+      const data = await response.json();
+      const modelReply: ChatMessage = {
+        id: Math.random().toString(),
+        role: 'model',
+        text: data.text || 'Could you please rephrase? I could not analyze that.',
+>>>>>>> b3c91d6ab700af372e537373f3cea75d3a50bd5f
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
 
@@ -211,13 +243,19 @@ export function TextChatTab({ language }: TextChatTabProps) {
         id: 'welcome',
         role: 'model',
         text: language === 'ta'
+<<<<<<< HEAD
           ? 'வணக்கம்! நான் உங்கள் புட்கார்டு AI உதவியாளர். பாதப் பராமரிப்பு, காயத்தைத் தடுத்தல் மற்றும் ஆரோக்கியமான பழக்கவழக்கங்கள் பற்றி என்னிடம் கேளுங்கள்.'
           : 'Hello! I am your FootGuard AI assistant. Ask me anything about diabetic foot care, wound prevention, symptoms, or health habits.',
+=======
+          ? 'ஆவணம் சுத்தப்படுத்தப்பட்டது! பாதப் பராமரிப்பு பற்றி இப்போது என்னிடம் புதிய கேள்விகள் கேட்கலாம்.'
+          : 'Conversation cleared! Ask me anything about diabetic foot health.',
+>>>>>>> b3c91d6ab700af372e537373f3cea75d3a50bd5f
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       }
     ]);
   };
 
+<<<<<<< HEAD
   const currentChips = CHIPS_SUGGESTIONS[language];
 
   return (
@@ -270,6 +308,55 @@ export function TextChatTab({ language }: TextChatTabProps) {
               }`} id="msg-bubble">
                 <span className="whitespace-pre-wrap">{m.text}</span>
                 <span className={`block text-[8px] mt-1.5 font-mono ${isModel ? 'text-slate-400' : 'text-slate-200'}`}>
+=======
+  return (
+    <div className="flex flex-col h-full w-full font-sans" id="text-chat-stage">
+      {/* Small Header info */}
+      <div className="flex items-center justify-between pb-2.5 mb-2 border-b border-slate-100" id="chat-header-row">
+        <div className="flex items-center gap-1.5">
+          <MessageSquare className="w-4 h-4 text-emerald-500 shrink-0" />
+          <span className="text-xs font-display font-bold text-slate-800 uppercase tracking-wide">
+            {d.textTab} Companion
+          </span>
+        </div>
+        <button
+          onClick={handleClearHistory}
+          className="p-1 px-2.5 rounded-xl border border-slate-200/60 hover:bg-slate-50 text-[10px] font-medium text-slate-400 hover:text-slate-600 flex items-center gap-1 transition-colors"
+          id="clear-chat-history"
+        >
+          <RefreshCw className="w-3 h-3" />
+          {language === 'ta' ? 'அழி' : 'Clear'}
+        </button>
+      </div>
+
+      {/* Messages Scrolling Container */}
+      <div className="flex-1 overflow-y-auto pr-1 no-scrollbar space-y-3 min-h-[220px]" id="scrolling-chat-bubble-well">
+        {messages.map((m) => {
+          const isUser = m.role === 'user';
+          return (
+            <div
+              key={m.id}
+              className={`flex items-start gap-2 max-w-[85%] ${
+                isUser ? 'ml-auto flex-row-reverse' : 'mr-auto'
+              }`}
+              id={`chat-msg-${m.id}`}
+            >
+              <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-[10px] font-bold ${
+                isUser ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-emerald-600 border border-slate-200'
+              }`}>
+                {isUser ? <User className="w-3.5 h-3.5" /> : 'AI'}
+              </div>
+
+              <div className={`p-3 rounded-2xl text-xs leading-relaxed shadow-sm ${
+                isUser 
+                  ? 'bg-gradient-to-tr from-emerald-500 to-emerald-400 text-white rounded-tr-none' 
+                  : 'bg-white/70 border border-white/60 text-slate-700 rounded-tl-none'
+              }`}>
+                <p className="whitespace-pre-wrap">{m.text}</p>
+                <span className={`block text-[8px] mt-1 text-right font-mono ${
+                  isUser ? 'text-emerald-100' : 'text-slate-400'
+                }`}>
+>>>>>>> b3c91d6ab700af372e537373f3cea75d3a50bd5f
                   {m.timestamp}
                 </span>
               </div>
@@ -277,6 +364,7 @@ export function TextChatTab({ language }: TextChatTabProps) {
           );
         })}
 
+<<<<<<< HEAD
         {/* Typing indicator bubble */}
         {isPending && (
           <div className="flex items-start gap-2.5 mr-auto max-w-[80%]" id="model-typing-state">
@@ -304,17 +392,53 @@ export function TextChatTab({ language }: TextChatTabProps) {
               id={`quick-chip-${idx}`}
             >
               {chipText}
+=======
+        {/* Loading skeleton */}
+        {isPending && (
+          <div className="flex items-start gap-2 max-w-[80%]" id="chat-loading-skeleton">
+            <div className="w-6 h-6 rounded-full bg-slate-100 text-emerald-600 border border-slate-200 flex items-center justify-center shrink-0 text-[11px] font-bold animate-pulse">
+              AI
+            </div>
+            <div className="p-3.5 bg-white/70 border border-white/60 rounded-2xl rounded-tl-none text-xs text-slate-400 shadow-sm flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-bounce" />
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-bounce [animation-delay:0.2s]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-bounce [animation-delay:0.4s]" />
+            </div>
+          </div>
+        )}
+
+        <div ref={bottomRef} className="h-2" />
+      </div>
+
+      {/* Suggested Quick Question Chips list */}
+      {messages.length < 3 && !isPending && (
+        <div className="py-2 flex flex-wrap gap-1.5" id="suggestion-chips">
+          {CHIPS_SUGGESTIONS[language].map((chip) => (
+            <button
+              key={chip}
+              onClick={() => handleSendMessage(chip)}
+              className="text-[10px] py-1 border border-slate-200/80 bg-white/40 hover:bg-white/80 transition-colors px-2.5 rounded-full text-slate-600 font-medium whitespace-nowrap scroll-smooth cursor-pointer leading-tight active:scale-95 duration-100"
+              id={`chip-${chip.replace(/\s+/g, '-').toLowerCase()}`}
+            >
+              {chip}
+>>>>>>> b3c91d6ab700af372e537373f3cea75d3a50bd5f
             </button>
           ))}
         </div>
       )}
 
+<<<<<<< HEAD
       {/* Main input trigger bar footer block */}
       <form onSubmit={handleFormSubmit} className="flex gap-2.5 mt-2.5 relative" id="chat-keyboard">
+=======
+      {/* Input Form Bar wrapper */}
+      <form onSubmit={handleFormSubmit} className="mt-2.5 flex items-center gap-2" id="text-chat-form">
+>>>>>>> b3c91d6ab700af372e537373f3cea75d3a50bd5f
         <input
           type="text"
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
+<<<<<<< HEAD
           placeholder={language === 'ta' ? 'கேள்விகள்... (எ.கா. காயம், வெடிப்பு)' : 'Type your medical queries...'}
           className="flex-1 py-3 px-4 rounded-2xl bg-white/70 hover:bg-white border border-slate-200 focus:outline-none focus:border-emerald-400 focus:bg-white text-slate-700 font-sans text-xs transition-all shadow-inner shadow-slate-100/50"
           disabled={isPending}
@@ -325,10 +449,24 @@ export function TextChatTab({ language }: TextChatTabProps) {
           disabled={isPending || !inputValue.trim()}
           className="p-3.5 rounded-2xl bg-emerald-500 text-white shadow-md shadow-emerald-200/50 active:scale-95 duration-100 disabled:opacity-40 disabled:scale-100"
           id="chat-send-action"
+=======
+          placeholder={d.textPlaceholder}
+          disabled={isPending}
+          className="flex-1 bg-white/40 border border-white/80 hover:bg-white/60 focus:bg-white/90 text-slate-700 outline-none text-xs rounded-2xl px-3.5 py-3 shadow-md shadow-slate-100/50 transition-all placeholder-slate-400 disabled:opacity-60"
+          id="chat-text-input"
+        />
+
+        <button
+          type="submit"
+          disabled={!inputValue.trim() || isPending}
+          className="w-10 h-10 shrink-0 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center transition-all duration-150 shadow-md disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none active:scale-95"
+          id="chat-send-btn"
+>>>>>>> b3c91d6ab700af372e537373f3cea75d3a50bd5f
         >
           <Send className="w-4 h-4" />
         </button>
       </form>
+<<<<<<< HEAD
 
       {/* Safety warning tag */}
       <div className="flex items-center gap-1 py-1 shrink-0 justify-center text-[9px] mt-1.5 text-slate-400 font-sans font-medium border-t border-slate-100" id="safety-label">
@@ -338,3 +476,8 @@ export function TextChatTab({ language }: TextChatTabProps) {
     </div>
   );
 }
+=======
+    </div>
+  );
+}
+>>>>>>> b3c91d6ab700af372e537373f3cea75d3a50bd5f
