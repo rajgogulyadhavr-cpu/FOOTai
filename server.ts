@@ -10,49 +10,83 @@ import { createServer as createViteServer } from 'vite';
 
 // Lazy initialization pattern to prevent crashes if key is initially empty
 let aiClient: GoogleGenAI | null = null;
-function getGeminiClient(): GoogleGenAI {
+function getGeminiClient(): GoogleGenAI | null {
   if (!aiClient) {
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) {
-      throw new Error('GEMINI_API_KEY environment variable is not configured in Secrets.');
+      // Do not throw here; allow server to continue and use local fallbacks.
+      console.warn('GEMINI_API_KEY not set — operating in local fallback mode.');
+      return null;
     }
-    aiClient = new GoogleGenAI({
-      apiKey: apiKey,
-      httpOptions: {
-        headers: {
-          'User-Agent': 'aistudio-build',
-        },
-      },
-    });
-  }
-  return aiClient;
-}
-
-async function startServer() {
-  const app = express();
-  const PORT = 3000;
-
-  // Configure JSON parser with generous limits for foot base64 photo uploads
-  app.use(express.json({ limit: '50mb' }));
-  app.use(express.urlencoded({ limit: '50mb', extended: true }));
-
-  // --- API ROUTE: HEALTH CHECK ---
-  app.get('/api/health', (req, res) => {
-    res.json({ status: 'ok', time: new Date().toISOString() });
-  });
-
-  // --- API ROUTE: FOOT IMAGE DIAGNOSIS / PREDICT ---
-  app.post('/api/predict', async (req, res) => {
-    try {
-      const { image, mimeType } = req.body;
-      if (!image) {
-        return res.status(400).json({ error: 'No foot photo image provided.' });
+      const ai = getGeminiClient();
+      if (!ai) {
+        // Use local fallback when Gemini is not configured
+        return res.json(predictFallback());
       }
 
-      const ai = getGeminiClient();
       const imagePart = {
         inlineData: {
           mimeType: mimeType || 'image/jpeg',
+          data: image,
+        },
+      };
+
+      const promptPart = {
+        text: `You are FootGuard AI, an expert clinical assistant focusing on diabetic foot ulcer (DFU) prevention, assessment, and early risk screening. 
+Examine the provided foot image. Search for indicators of high risk such as redness, dry peeling cracks, hyperkeratosis calluses, open lesions, or healthy skin status.
+
+Provide a diagnostic response formatted strictly as a single JSON object. Do not include any markdown fences (like \`\`\`json) or other conversational preamble.
+
+The target JSON schema is:
+{
+  "riskLevel": "Low" | "Medium" | "High",
+  "prediction": "Normal" | "DFU",
+  "confidence": number (between 70 and 98),
+  "explanation": {
+    "en": "Brief assessment and status report in English (max 2 short sentences). Speak directly and kindly to the user.",
+    "ta": "கனிவான மற்றும் தெளிவான விளக்க உரை தமிழில் (அதிகபட்சம் 2 சிறிய வாக்கியங்கள்)."
+  },
+  "dos": {
+    "en": ["First actionable advice", "Second advice", "Third advice"],
+    "ta": ["செய்ய வேண்டியவை 1", "செய்ய வேண்டியவை 2", "செய்ய வேண்டியவை 3"]
+  },
+  "donts": {
+    "en": ["First precaution guideline", "Second guideline", "Third guideline"],
+    "ta": ["செய்யக் கூடாதவை 1", "செய்யக் கூடாதவை 2", "செய்யக் கூடாதவை 3"]
+  }
+}
+
+If the image provided does not look like a human foot or is blank/unreadable, return "Low" risk level, "Normal" prediction, with an explanation stating:
+"Please provide a clear picture focusing on your foot or heels for screening!" in both English and Tamil.`,
+      };
+
+      try {
+        const response = await ai.models.generateContent({
+          model: 'gemini-3.5-flash',
+          contents: { parts: [imagePart, promptPart] },
+          config: {
+            responseMimeType: 'application/json',
+          },
+        });
+
+        const responseText = response.text || '';
+        // Attempt to safely parse JSON response
+        try {
+          const cleanedText = responseText.replace(/```json|```/g, '').trim();
+          const parsedReport = JSON.parse(cleanedText);
+          if (!parsedReport.prediction) {
+            parsedReport.prediction = parsedReport.riskLevel === 'Low' ? 'Normal' : 'DFU';
+          }
+          return res.json(parsedReport);
+        } catch (parseError) {
+          console.error('Failed to parse model JSON response:', responseText, parseError);
+          // Fallback default response in case model deviates
+          return res.json(predictFallback());
+        }
+      } catch (aiErr) {
+        console.error('AI predict failed, using fallback:', aiErr);
+        return res.json(predictFallback());
+      }
           data: image,
         },
       };
@@ -139,7 +173,11 @@ If the image provided does not look like a human foot or is blank/unreadable, re
       }
 
       const ai = getGeminiClient();
-      
+      // If AI not configured, return a deterministic friendly fallback
+      if (!ai) {
+        return res.json({ text: chatFallback(message, language) });
+      }
+
       // Map history format to standard Gemini contents structure if history exists
       const contentsParts: any[] = [];
       if (history && Array.isArray(history)) {
@@ -161,7 +199,7 @@ We are in English & Tamil bilingual mode. The current selected language interfac
 STRICT GUIDELINES:
 1. Speak in Tamil if the user writes in Tamil, asks in Tamil, or if the interface is Tamil. Speak in English otherwise.
 2. IMPORTANT FOR TAMIL RESPONSES:
-   - Speak in simple, spoken-style Tamil (எளிய பேச்சுவழக்கு தமிழ் / எளிய நடை தமிழ்) that ordinary families, elderly, and rural people in Tamil Nadu can naturally understand and feel connection with.
+   - Speak in simple, spoken-style Tamil (எளிய பேச்சுவழப்பு தமிழ் / எளிய நடை தமிழ்) that ordinary families, elderly, and rural people in Tamil Nadu can naturally understand and feel connection with.
    - DO NOT use over-formal, bookish, classical literary Sanskritized, or rigid textbook translation words.
    - For example: instead of saying "தாங்கள் தங்களின் பாதங்களை வெதுவெதுப்பான நீரினால் கழுவ வேண்டும்", say "பாதங்களை தினமும் மிதமான வெதுவெதுப்பான சுடுதண்ணீரில் கழுவி சுத்தமா வச்சுக்கோங்க". Instead of "பரிந்துரைக்கப்படுகிறது", use "பாதுகாப்பானது" or "செய்யலாம்".
    - Keep structural phrasing pleasant, warm, encouraging and humble.
@@ -169,16 +207,20 @@ STRICT GUIDELINES:
 4. Keep the response short (2 to 3 sentences max) with simple layout. Do not use raw markdown asterisks, bullet lists, or dense text walls. Convert lists to sweet flowing prose.
 5. Never prescribe drug medicines; always guide to diabetic food habits and warm advice. Remind them gently to visit a qualified doctor for actual wounds or numbness.`;
 
-      const response = await ai.models.generateContent({
-        model: 'gemini-3.5-flash',
-        contents: contentsParts,
-        config: {
-          systemInstruction,
-          temperature: 0.8,
-        },
-      });
-
-      return res.json({ text: response.text || '' });
+      try {
+        const response = await ai.models.generateContent({
+          model: 'gemini-3.5-flash',
+          contents: contentsParts,
+          config: {
+            systemInstruction,
+            temperature: 0.8,
+          },
+        });
+        return res.json({ text: response.text || '' });
+      } catch (aiErr) {
+        console.error('AI chat failed, using fallback:', aiErr);
+        return res.json({ text: chatFallback(message, language) });
+      }
     } catch (err: any) {
       console.error('Error in text chat API:', err);
       return res.status(500).json({ error: err.message || 'Error occurred in text chatbot.' });
@@ -194,7 +236,10 @@ STRICT GUIDELINES:
       }
 
       const ai = getGeminiClient();
-      
+      if (!ai) {
+        return res.json({ text: chatFallback(message, language) });
+      }
+
       const systemInstruction = `You are FootGuard AI, a compassionate expert voice assistant speaking directly over microphone.
 You are in STRICT VOICE MODE. Your reply will be spoken out loud to the user.
 Speak in natural, warm, sweet ${language === 'ta' ? 'Simple Spoken Tamil (எளிய பேச்சுத் தமிழ்)' : 'English'}.
@@ -204,17 +249,22 @@ IMPORTANT FOR TAMIL VOICE:
 Keep your reply exceptionally short (1 to 2 very brief sentences max). It must feel like an instant, friendly spoken response over the phone.
 Do not use lists, bullet points, asterisks (*), markdown characters, brackets, or parentheses. If the user asks about an active wound or numbness, remind them to consult a qualified doctor!`;
 
-      const response = await ai.models.generateContent({
-        model: 'gemini-3.5-flash',
-        contents: message,
-        config: {
-          systemInstruction,
-          temperature: 0.7,
-        },
-      });
+      try {
+        const response = await ai.models.generateContent({
+          model: 'gemini-3.5-flash',
+          contents: message,
+          config: {
+            systemInstruction,
+            temperature: 0.7,
+          },
+        });
 
-      const voiceReply = response.text || '';
-      return res.json({ text: voiceReply });
+        const voiceReply = response.text || '';
+        return res.json({ text: voiceReply });
+      } catch (aiErr) {
+        console.error('AI voice failed, using fallback:', aiErr);
+        return res.json({ text: chatFallback(message, language) });
+      }
     } catch (err: any) {
       console.error('Error in voice chat API:', err);
       return res.status(500).json({ error: err.message || 'Error occurred in voice chatbot.' });

@@ -4,12 +4,8 @@
  */
 
 import { FoodCard, PreventionTip, Hospital } from './types';
-<<<<<<< HEAD
-import turkeyBerryStewImg from './assets/images/turkey_berry_stew_1781941700963.jpg';
-import refinedStarchImg from './assets/images/refined_starch_1781941717143.jpg';
-
-// ... (Rest of DICTIONARY, HOSPITAL_DATA, PREVENTION_TIPS remain fully consistent and unchanged)
-=======
+import turkeyBerryStewImg from './assets/images/turkey_berry_stew_1781938903038.jpg';
+import refinedStarchImg from './assets/images/refined_starch_1781938918491.jpg';
 
 export const DICTIONARY = {
   en: {
@@ -595,4 +591,4 @@ export const HOSPITALS: Hospital[] = [
     }
   }
 ];
->>>>>>> b3c91d6ab700af372e537373f3cea75d3a50bd5f
+
